@@ -38,7 +38,7 @@ constexpr std::array<Pair, static_cast<std::size_t>(TextId::Count)> texts{{
     {"Informar de un problema", "Report a problem"},
     {"Cerrar", "Close"},
     {"Versión", "Version"},
-    {"Basado en ShoutVST, de Iunusov. Idea original: Gargaj.", "Based on ShoutVST, by Iunusov. Original idea: Gargaj."},
+    {"Inspirado en ShoutVST, de Iunusov y Gargaj.", "Inspired by ShoutVST, by Iunusov and Gargaj."},
     {"La contraseña no se guarda en el proyecto.", "The password is not saved in the project."},
     {"Sin conectar", "Not connected"},
     {"Conectando…", "Connecting…"},

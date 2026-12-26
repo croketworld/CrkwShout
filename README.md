@@ -13,7 +13,7 @@ CrkwShout es un plugin VST® 3 que emite por internet el sonido de tu programa d
 ![Ventana de CrkwShout durante una emisión](docs/images/directo-es.png)
 
 > [!NOTE]
-> CrkwShout continúa [ShoutVST, de Iunusov](https://github.com/Iunusov/ShoutVST), basado en la idea de [Gargaj](https://github.com/Gargaj/ShoutVST). El código se ha reescrito para VST 3 y mantiene la licencia GPL-3.0.
+> CrkwShout es una aplicación nueva, hecha desde cero para VST 3. Se inspira en [ShoutVST](https://github.com/Iunusov/ShoutVST), un plugin antiguo: hace lo que hacía aquel y añade más, con tecnología actual y más segura.
 
 > [!WARNING]
 > En desarrollo. Todavía no se ha probado en un programa de audio ni con un servidor de verdad.
@@ -106,11 +106,10 @@ Usan un servidor simulado en el propio equipo y no reproducen sonido. También p
 
 ### Créditos y licencia
 
-- Plugin original, ShoutVST: [Iunusov](https://github.com/Iunusov/ShoutVST).
-- Idea original: [Gargaj](https://github.com/Gargaj/ShoutVST).
 - CrkwShout: [CroketWorld](https://croket.tech).
+- Inspiración: ShoutVST, de [Iunusov](https://github.com/Iunusov/ShoutVST) y [Gargaj](https://github.com/Gargaj/ShoutVST).
 
-Se distribuye con licencia [GPL-3.0](LICENSE). Las bibliotecas que usa están en [THIRD-PARTY.md](THIRD-PARTY.md). VST es una marca registrada de Steinberg Media Technologies GmbH.
+Se distribuye con licencia [MIT](LICENSE): es gratuito y puedes usarlo, cambiarlo e incluirlo en tus programas. Las bibliotecas que usa están en [THIRD-PARTY.md](THIRD-PARTY.md). VST es una marca registrada de Steinberg Media Technologies GmbH.
 
 [Informar de un problema](https://github.com/croketworld/CrkwShout/issues/new)
 
@@ -125,7 +124,7 @@ CrkwShout is a VST® 3 plug-in that streams the sound of your audio software ove
 ![CrkwShout's window during a broadcast](docs/images/directo-en.png)
 
 > [!NOTE]
-> CrkwShout continues [ShoutVST, by Iunusov](https://github.com/Iunusov/ShoutVST), which is based on an idea by [Gargaj](https://github.com/Gargaj/ShoutVST). The code has been rewritten for VST 3 and keeps the GPL-3.0 licence.
+> CrkwShout is a new application, written from scratch for VST 3. It takes inspiration from [ShoutVST](https://github.com/Iunusov/ShoutVST), an old plug-in: it does what that one did and adds more, with current and safer technology.
 
 > [!WARNING]
 > In development. It has not yet been tested in audio software or with a real server.
@@ -218,10 +217,9 @@ They use a simulated server on the same computer and play no sound. They also ru
 
 ### Credits and licence
 
-- Original plug-in, ShoutVST: [Iunusov](https://github.com/Iunusov/ShoutVST).
-- Original idea: [Gargaj](https://github.com/Gargaj/ShoutVST).
 - CrkwShout: [CroketWorld](https://croket.tech).
+- Inspiration: ShoutVST, by [Iunusov](https://github.com/Iunusov/ShoutVST) and [Gargaj](https://github.com/Gargaj/ShoutVST).
 
-Distributed under the [GPL-3.0](LICENSE) licence. The libraries it uses are listed in [THIRD-PARTY.md](THIRD-PARTY.md). VST is a registered trademark of Steinberg Media Technologies GmbH.
+Distributed under the [MIT](LICENSE) licence: it is free, and you can use it, change it and include it in your own programs. The libraries it uses are listed in [THIRD-PARTY.md](THIRD-PARTY.md). VST is a registered trademark of Steinberg Media Technologies GmbH.
 
 [Report a problem](https://github.com/croketworld/CrkwShout/issues/new)

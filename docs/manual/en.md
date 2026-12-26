@@ -91,4 +91,4 @@ Click **About** to see the version, the source code and the credits. From there,
 
 ![About CrkwShout](../images/acerca-en.png)
 
-CrkwShout is based on ShoutVST, by Iunusov, and on the original idea by Gargaj. GPL-3.0 licence. VST is a registered trademark of Steinberg Media Technologies GmbH.
+CrkwShout is a new application inspired by ShoutVST, by Iunusov and Gargaj. MIT licence. VST is a registered trademark of Steinberg Media Technologies GmbH.
