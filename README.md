@@ -89,7 +89,7 @@ El [manual de usuario](docs/manual/es.md) explica cada campo y cada aviso.
 - Lo que suena mientras no hay conexión no se emite después.
 - La emisión pide aparecer en los directorios públicos del servidor.
 - Hay que escribir la contraseña cada vez que abres el proyecto.
-- En Linux todavía no se ha probado dentro de un programa de audio.
+- En Linux se ha probado en Ardour 8.4, con X11. Al cerrar su ventana se pierde el texto copiado en ella.
 
 <a id="es-pruebas"></a>
 
@@ -200,7 +200,7 @@ The [user manual](docs/manual/en.md) explains every field and every message.
 - Whatever plays while there is no connection is not broadcast later.
 - The broadcast asks to be listed in the server's public directories.
 - You have to enter the password each time you open the project.
-- On Linux it has not yet been tested in audio software.
+- On Linux it has been tested in Ardour 8.4, with X11. Text copied from its window is lost when the window closes.
 
 <a id="en-tests"></a>
 

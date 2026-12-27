@@ -3,6 +3,9 @@
 #include "Controller.h"
 #include "crkwshout/Language.h"
 #include "crkwshout/Texts.h"
+#ifdef __linux__
+#include "LinuxRunLoop.h"
+#endif
 
 #include <pluginterfaces/gui/iplugviewcontentscalesupport.h>
 #include <public.sdk/source/vst/vstguieditor.h>
@@ -74,6 +77,9 @@ private:
     Controller& controller_;
     Language language_;
     double scale_ = 1;
+#ifdef __linux__
+    LinuxRunLoop::Host hostLoop_;
+#endif
     int loads_ = 0;
     bool isLoading_ = false;
     bool isAboutLeaving_ = false;

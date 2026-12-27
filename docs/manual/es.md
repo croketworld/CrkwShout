@@ -6,11 +6,11 @@ lang: es-ES
 
 # Qué hace
 
-CrkwShout emite por internet el sonido de tu programa de audio. Es un efecto VST® 3 para Windows de 64 bits: el sonido pasa por él sin cambiar y, a la vez, se envía a un servidor Icecast o SHOUTcast. Quien quiera escucharte se conecta a ese servidor.
+CrkwShout emite por internet el sonido de tu programa de audio. Es un efecto VST® 3 para Windows y Linux de 64 bits: el sonido pasa por él sin cambiar y, a la vez, se envía a un servidor Icecast o SHOUTcast. Quien quiera escucharte se conecta a ese servidor.
 
 # Instalar
 
-Copia la carpeta `CrkwShout.vst3` entera en `C:\Program Files\Common Files\VST3`. Después, busca los plugins nuevos en tu programa de audio y añade CrkwShout como efecto en la pista principal.
+Copia la carpeta `CrkwShout.vst3` entera en `C:\Program Files\Common Files\VST3`. En Linux, cópiala en `~/.vst3`. Después, busca los plugins nuevos en tu programa de audio y añade CrkwShout como efecto en la pista principal.
 
 Para quitarlo, cierra el programa de audio y borra esa carpeta.
 

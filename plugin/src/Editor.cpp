@@ -1,13 +1,15 @@
 #include "Editor.h"
 
-#ifdef __linux__
-#include "LinuxRunLoop.h"
-#endif
 #include "PluginIds.h"
 #include "crkwshout/SettingsValidator.h"
 
 #include <vstgui/lib/cframe.h>
 #include <vstgui/lib/cgradient.h>
+#ifdef __linux__
+#include "LinuxClipboard.h"
+#include <vstgui/lib/platform/linux/linuxfactory.h>
+#include <vstgui/lib/platform/platformfactory.h>
+#endif
 
 #include <algorithm>
 #include <array>
@@ -35,6 +37,7 @@ const CColor fieldColour{18, 20, 24};
 const CColor lineColour{92, 99, 112};
 const CColor textColour{238, 240, 243};
 const CColor quietColour{176, 182, 193};
+const CColor selectedColour{38, 92, 150}; ///< Of the selected text on Linux. Windows uses its own.
 const CColor startColour{23, 105, 60};
 const CColor stopColour{168, 38, 38};
 const CColor plainColour{58, 64, 75};
@@ -132,6 +135,7 @@ bool PLUGIN_API Editor::open(void* parent, const PlatformType& platformType)
 {
     frame = new CFrame(box(0, 0, windowWidth, windowHeight), this);
     frame->setBackgroundColor(windowColour);
+    frame->setFocusColor(selectedColour);
     buildConnection();
     buildAudio();
     buildDetails();
@@ -152,9 +156,14 @@ bool PLUGIN_API Editor::open(void* parent, const PlatformType& platformType)
 bool Editor::openFrame(void* parent, const PlatformType& platformType)
 {
 #ifdef __linux__
+    hostLoop_ = LinuxRunLoop::of(plugFrame);
+    if (!hostLoop_) return false;
+    LinuxRunLoop::shared()->enter(hostLoop_);
+    // VSTGUI uses it before it reads the one of the configuration.
+    VSTGUI::getPlatformFactory().asLinuxFactory()->setRunLoop(LinuxRunLoop::shared());
     VSTGUI::X11::FrameConfig config;
-    config.runLoop = LinuxRunLoop::from(plugFrame);
-    return config.runLoop && frame->open(parent, platformType, &config);
+    config.runLoop = LinuxRunLoop::shared();
+    return frame->open(parent, platformType, &config);
 #else
     return frame->open(parent, platformType);
 #endif
@@ -180,6 +189,10 @@ void PLUGIN_API Editor::close()
     auto* old = frame;
     frame = nullptr;
     old->forget();
+#ifdef __linux__
+    if (hostLoop_ && LinuxRunLoop::shared()->leave(hostLoop_)) LinuxClipboard::shared().close();
+    hostLoop_ = nullptr;
+#endif
 }
 
 Steinberg::tresult PLUGIN_API Editor::setContentScaleFactor(ScaleFactor factor)
