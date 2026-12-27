@@ -1,9 +1,9 @@
 #include "crkwshout/Streamer.h"
 
+#include "crkwshout/ConnectionFactory.h"
 #include "crkwshout/EncoderFactory.h"
 #include "crkwshout/RetryPlan.h"
 #include "crkwshout/SettingsValidator.h"
-#include "crkwshout/ShoutConnection.h"
 
 #include <algorithm>
 #include <cmath>
@@ -29,7 +29,7 @@ void removeInvalid(std::span<float> audio)
 } // namespace
 
 Streamer::Streamer()
-    : Streamer([] { return std::make_unique<ShoutConnection>(); }, StreamerTimes{})
+    : Streamer(&createConnection, StreamerTimes{})
 {
 }
 
@@ -131,7 +131,7 @@ StreamError Streamer::keepBroadcasting(Settings& settings)
 
 StreamError Streamer::broadcastOnce(Settings& settings)
 {
-    const auto connection = makeConnection_();
+    const auto connection = makeConnection_(settings);
     connection->open(settings);
     const auto result = broadcast(*connection, settings);
     accepting_.store(false, std::memory_order_release);

@@ -190,7 +190,7 @@ TEST_CASE("A server that does not answer is left alone after a while")
     FakeServer server(ServerKind::Silent);
     StreamerTimes times;
     times.connect = 300ms;
-    Streamer streamer([] { return std::make_unique<ShoutConnection>(); }, times);
+    Streamer streamer([](const Settings&) { return std::make_unique<ShoutConnection>(); }, times);
     REQUIRE(streamer.connect(settingsFor(server)) == StreamError::None);
     REQUIRE(reaches(streamer, StreamState::Stopped));
     CHECK(streamer.status().error == StreamError::ConnectionTimeout);
@@ -213,7 +213,7 @@ TEST_CASE("A network that is too slow ends the broadcast instead of filling the 
 {
     StreamerTimes times;
     times.backlog = 500ms;
-    Streamer streamer([] { return std::make_unique<StuckConnection>(); }, times);
+    Streamer streamer([](const Settings&) { return std::make_unique<StuckConnection>(); }, times);
     Settings settings;
     settings.password = "x";
     REQUIRE(streamer.connect(settings) == StreamError::None);

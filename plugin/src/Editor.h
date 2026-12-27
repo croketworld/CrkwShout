@@ -71,6 +71,7 @@ private:
     void fillBitrates();
     void refresh();
     void showStatus(const StreamStatus& status);
+    void allowSettings();
     void showAbout();
     void hideAbout();
 

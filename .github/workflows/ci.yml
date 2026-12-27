@@ -29,7 +29,7 @@ jobs:
             build-essential git cmake pkg-config libwayland-dev wayland-protocols libx11-dev libfreetype-dev \
             libxcb1-dev libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev libxcb-xkb-dev libxkbcommon-dev \
             libxkbcommon-x11-dev libglib2.0-dev libcairo2-dev libpango1.0-dev libfontconfig1-dev \
-            libgtkmm-3.0-dev
+            libgtkmm-3.0-dev libcurl4-openssl-dev
 
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release

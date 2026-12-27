@@ -29,7 +29,8 @@ constexpr std::array protocols{
     std::pair{std::string_view{"icecast"}, Protocol::Icecast},
     std::pair{std::string_view{"icecast1"}, Protocol::Icecast1},
     std::pair{std::string_view{"shoutcast"}, Protocol::Shoutcast},
-    std::pair{std::string_view{"roaraudio"}, Protocol::RoarAudio}};
+    std::pair{std::string_view{"roaraudio"}, Protocol::RoarAudio},
+    std::pair{std::string_view{"web"}, Protocol::Web}};
 
 constexpr std::array formats{
     std::pair{std::string_view{"mp3"}, AudioFormat::Mp3},

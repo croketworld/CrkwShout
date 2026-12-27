@@ -53,7 +53,7 @@ constexpr const char* fontName = "DejaVu Sans";
 // Steinberg asks for these very words, in every language.
 constexpr const char* trademark = "VST is a registered trademark of Steinberg Media Technologies GmbH.";
 
-const std::array<std::string, 4> protocolNames{"Icecast", "Icecast 1.x", "SHOUTcast", "RoarAudio"};
+const std::array<std::string, 5> protocolNames{"Icecast", "Icecast 1.x", "SHOUTcast", "RoarAudio", "Web (HTTPS)"};
 const std::array<std::string, 2> formatNames{"MP3", "OGG Vorbis"};
 
 SharedPointer<CFontDesc> font(CCoord size, int32_t style = 0)
@@ -221,7 +221,10 @@ void Editor::buildConnection()
     addField(row(leftPanel, top, 3), TextId::Password, &Settings::password);
     textFields_.back().edit->setSecureStyle(true);
     addField(row(leftPanel, top, 4), TextId::Mount, &Settings::mount);
-    protocol_ = addMenu(row(leftPanel, top, 5), TextId::Protocol, protocolNames, [this] { store(); });
+    protocol_ = addMenu(row(leftPanel, top, 5), TextId::Protocol, protocolNames, [this] {
+        store();
+        allowSettings();
+    });
     frame->addView(makeLabel(box(leftPanel + 12, top + 226, panelWidth - 24, 18), text(TextId::PasswordNotSaved, language_), 11, quietColour));
 }
 
@@ -381,6 +384,7 @@ void Editor::load()
     loads_ = controller_.loads();
     isLoading_ = false;
     fillBitrates();
+    allowSettings();
 }
 
 /// Offers only the bitrates that work with the format and the sample rate.
@@ -432,10 +436,23 @@ void Editor::showStatus(const StreamStatus& status)
     if (shownState_ == status.state) return;
     shownState_ = status.state;
     const auto isStopped = status.state == StreamState::Stopped;
-    for (auto* control : settingControls_) allow(*control, isStopped);
+    allowSettings();
     allow(*connect_, isStopped);
     allow(*disconnect_, !isStopped && status.state != StreamState::Stopping);
     allow(*sendTitle_, status.state == StreamState::Live);
+}
+
+/// Lets the user change what the protocol needs, if nothing is being broadcast.
+void Editor::allowSettings()
+{
+    const auto isStopped = shownState_ == StreamState::Stopped;
+    const auto isWeb = controller_.settings().protocol == Protocol::Web;
+    for (auto* control : settingControls_) allow(*control, isStopped);
+    // Through the web, the address and the password are enough.
+    allow(*port_, isStopped && !isWeb);
+    for (const auto& [edit, member] : textFields_) {
+        if (member == &Settings::user || member == &Settings::mount) allow(*edit, isStopped && !isWeb);
+    }
 }
 
 void Editor::showAbout()

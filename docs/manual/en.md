@@ -6,7 +6,7 @@ lang: en-GB
 
 # What it does
 
-CrkwShout streams the sound of your audio software over the internet. It is a VST® 3 effect for 64-bit Windows and Linux: the sound passes through it unchanged and, at the same time, goes to an Icecast or SHOUTcast server. Anyone who wants to listen connects to that server.
+CrkwShout streams the sound of your audio software over the internet. It is a VST® 3 effect for 64-bit Windows and Linux: the sound passes through it unchanged and, at the same time, goes to an Icecast or SHOUTcast server, or to a web radio that accepts it. Anyone who wants to listen connects there.
 
 # Installing
 
@@ -27,6 +27,18 @@ When you see **Live** at the bottom, you are on air. The settings cannot be chan
 
 ![The window during a broadcast](../images/directo-en.png)
 
+# Broadcasting through the web
+
+To broadcast on a web radio that accepts it, from anywhere, with no ports to open:
+
+1. On the web, open the panel of your station, go to **Live** and prepare a broadcast. It gives you the address and the password.
+2. Under **Protocol**, choose **Web (HTTPS)**.
+3. Copy the address into **Server** and the password into its field. The port, the user name and the mount point are not needed.
+4. Under **Audio**, keep MP3 and 44100 Hz, and choose 192 kbit/s at most.
+5. Click **Connect**.
+
+Listeners hear you 10 to 15 seconds later. From **Stream details**, only the artist and the title are used.
+
 # Changing the title while live
 
 Type in **Now playing** and click **Send title**. The broadcast does not stop.
@@ -43,7 +55,7 @@ The box is not ticked at first, and it is saved with the project.
 
 | Field | What to enter |
 | --- | --- |
-| Server | The server's address, without `http://` |
+| Server | The server's address, without `http://`. Through the web, the whole address of the radio, such as `https://radio.example/radio` |
 | Port | A number between 1 and 65535. The usual one is 8000 |
 | User name | In Icecast it is usually `source` |
 | Password | The broadcasting one, not the administrator's |
@@ -73,6 +85,8 @@ The other settings are saved with your audio project.
 | The server does not answer. | Wait a little and connect again |
 | The connection was lost. | Click **Connect** again, or tick **Reconnect if the connection drops** to have it done for you |
 | The network is too slow for this bitrate. | Choose a lower bitrate |
+| That address does not work. | Copy the one the web gives you, all of it |
+| Through the web you can broadcast at 192 kbit/s and 44100 Hz at most. | Lower the bitrate or the sample rate |
 | This protocol only accepts MP3. | Change the format to MP3 |
 | Part of the audio was lost. | Your listeners missed a piece. Your project is not affected |
 | The server did not accept the title. | The broadcast goes on. Try sending it again |
@@ -83,7 +97,7 @@ CrkwShout asks the server to list your broadcast in the public directories, and 
 
 # Security
 
-The connection to the server is not encrypted. Broadcast from a network you trust and do not use a password you have elsewhere.
+Through the web, with an address that begins with `https://`, the connection is encrypted. With the other protocols it is not: broadcast from a network you trust and do not use a password you have elsewhere.
 
 # Help
 

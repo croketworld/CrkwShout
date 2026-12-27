@@ -1,5 +1,7 @@
 #include "crkwshout/SettingsValidator.h"
 
+#include "crkwshout/WebAddress.h"
+
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -9,6 +11,10 @@ namespace crkwshout {
 namespace {
 
 constexpr std::array sampleRates{8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000};
+
+// What a web radio accepts.
+constexpr int webBitrate = 192;
+constexpr int webSampleRate = 44100;
 
 constexpr std::array mpeg1Bitrates{32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320};
 constexpr std::array mpeg2Bitrates{8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160};
@@ -58,6 +64,16 @@ StreamError validateAudio(const Settings& settings)
     return StreamError::None;
 }
 
+/// The address says it all: there is no port, user name or mount point.
+StreamError validateWeb(const Settings& settings)
+{
+    if (webAddress(settings.host).empty()) return StreamError::AddressInvalid;
+    if (settings.password.empty()) return StreamError::PasswordMissing;
+    const auto problem = validateAudio(settings);
+    if (problem != StreamError::None) return problem;
+    return settings.bitrate > webBitrate || settings.sampleRate > webSampleRate ? StreamError::QualityTooHigh : StreamError::None;
+}
+
 } // namespace
 
 int closestBitrate(AudioFormat format, int sampleRate, int wanted)
@@ -80,6 +96,7 @@ std::span<const int> bitratesFor(AudioFormat format, int sampleRate)
 StreamError validate(const Settings& settings)
 {
     if (singleLine(settings.host).empty()) return StreamError::HostMissing;
+    if (settings.protocol == Protocol::Web) return validateWeb(settings);
     // SHOUTcast listens for broadcasts on the next port, which must exist too.
     const int lastPort = settings.protocol == Protocol::Shoutcast ? 65534 : 65535;
     if (settings.port < 1 || settings.port > lastPort) return StreamError::PortInvalid;

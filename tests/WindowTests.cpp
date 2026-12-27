@@ -237,6 +237,21 @@ TEST_CASE("Only the bitrates that work are offered")
     CHECK(std::to_string(plugin.controller->settings().bitrate) == bitrate->getCurrent()->getTitle().getString());
 }
 
+TEST_CASE("Through the web, the address and the password are enough")
+{
+    PluginPair plugin;
+    const Window window(*plugin.controller, Language::Spanish);
+    auto* protocol = window.at<COptionMenu>(leftField, rowAt(52, 5));
+    for (const bool isWeb : {true, false}) {
+        protocol->setCurrent(static_cast<int32_t>(isWeb ? Protocol::Web : Protocol::Icecast));
+        protocol->valueChanged();
+        CHECK((plugin.controller->settings().protocol == Protocol::Web) == isWeb);
+        for (const int row : {1, 2, 4}) CHECK(window.at<CTextEdit>(leftField, rowAt(52, row))->getMouseEnabled() == !isWeb);
+        for (const int row : {0, 3}) CHECK(window.at<CTextEdit>(leftField, rowAt(52, row))->getMouseEnabled());
+        if (isWeb) window.picture("web-es");
+    }
+}
+
 TEST_CASE("Connecting again after a cut is off until the user asks for it")
 {
     PluginPair plugin;
@@ -340,7 +355,7 @@ TEST_CASE("Every text fits, also at 150 %")
         const Window window(*plugin.controller, language);
         CHECK(joined(cutTexts(*window.frame())) == "");
         const auto* status = window.at<CMultiLineTextLabel>(200, 484);
-        for (int error = 1; error <= static_cast<int>(StreamError::NetworkTooSlow); ++error) {
+        for (int error = 1; error <= static_cast<int>(StreamError::QualityTooHigh); ++error) {
             const std::string words = text(static_cast<StreamError>(error), language);
             CAPTURE(words);
             CHECK(widthOf(status->getFont(), words) < status->getWidth() * 1.8);
