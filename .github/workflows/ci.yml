@@ -48,4 +48,15 @@ jobs:
         shell: bash
         env:
           CRKWSHOUT_DISPOSABLE_WINDOWS: 1
-        run: '"$(find build -name crkwshout_window_tests.exe | head -1)"'
+        run: |
+          mkdir -p "$RUNNER_TEMP/pictures"
+          CRKWSHOUT_PICTURES="$(cygpath -w "$RUNNER_TEMP/pictures")" "$(find build -name crkwshout_window_tests.exe | head -1)"
+
+      # They are the pictures of the manual, in docs/images.
+      - name: Keep the pictures of the window
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v6
+        with:
+          name: pictures
+          path: ${{ runner.temp }}/pictures
+          retention-days: 3
