@@ -23,9 +23,9 @@ namespace crkwshout {
 /// a queue; one thread of its own connects, encodes and sends.
 class Streamer {
 public:
-    using ConnectionMaker = std::function<std::unique_ptr<IConnection>()>;
+    using ConnectionMaker = std::function<std::unique_ptr<IConnection>(const Settings&)>;
 
-    /// Creates a stopped broadcast that uses libshout.
+    /// Creates a stopped broadcast.
     Streamer();
 
     /// Creates a stopped broadcast with another kind of connection and other waiting times.

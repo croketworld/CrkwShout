@@ -13,7 +13,7 @@ TEST_CASE("Every text exists in both languages")
         CHECK_FALSE(std::string(text(static_cast<TextId>(i), Language::Spanish)).empty());
         CHECK_FALSE(std::string(text(static_cast<TextId>(i), Language::English)).empty());
     }
-    for (int i = 1; i <= static_cast<int>(StreamError::NetworkTooSlow); ++i) {
+    for (int i = 1; i <= static_cast<int>(StreamError::QualityTooHigh); ++i) {
         CAPTURE(i);
         CHECK(std::string(text(static_cast<StreamError>(i), Language::Spanish)) != text(static_cast<StreamError>(i), Language::English));
     }

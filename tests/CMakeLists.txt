@@ -4,6 +4,7 @@ add_executable(crkwshout_tests
   Signals.cpp
   AudioRingTests.cpp
   EncoderTests.cpp
+  HttpClientTests.cpp
   ReconnectionTests.cpp
   ResamplerTests.cpp
   RetryPlanTests.cpp
@@ -11,7 +12,8 @@ add_executable(crkwshout_tests
   SettingsValidatorTests.cpp
   ShoutConnectionTests.cpp
   StreamerTests.cpp
-  TextsTests.cpp)
+  TextsTests.cpp
+  WebTests.cpp)
 
 target_include_directories(crkwshout_tests SYSTEM PRIVATE ${doctest_SOURCE_DIR})
 target_link_libraries(crkwshout_tests PRIVATE crkwshout_core crkwshout_vorbis)

@@ -8,7 +8,7 @@
 
 ## Español
 
-CrkwShout es un plugin VST® 3 que emite por internet el sonido de tu programa de audio. Lo envía directamente a un servidor Icecast o SHOUTcast, sin grabar la salida del equipo con otro programa.
+CrkwShout es un plugin VST® 3 que emite por internet el sonido de tu programa de audio. Lo envía directamente a un servidor Icecast o SHOUTcast, o a una radio web que lo admita, sin grabar la salida del equipo con otro programa.
 
 ![Ventana de CrkwShout durante una emisión](docs/images/directo-es.png)
 
@@ -26,6 +26,7 @@ CrkwShout es un plugin VST® 3 que emite por internet el sonido de tu programa d
 
 - **MP3 u OGG Vorbis**, con la calidad y la frecuencia que elijas.
 - **Icecast**, Icecast 1.x, **SHOUTcast** y RoarAudio.
+- **Por la web**, a una radio web que lo admita: sin abrir puertos y con la conexión cifrada.
 - **Datos de la emisión:** nombre, web, género, artista, título y descripción.
 - **Título en directo:** cambia lo que suena sin cortar la emisión.
 - **Reconexión automática**, si la activas: tras un corte vuelve a conectar sola.
@@ -61,7 +62,7 @@ En Ubuntu 24.04:
 sudo apt install build-essential git cmake pkg-config libwayland-dev wayland-protocols \
   libx11-dev libfreetype-dev libxcb1-dev libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev \
   libxcb-xkb-dev libxkbcommon-dev libxkbcommon-x11-dev libglib2.0-dev libcairo2-dev \
-  libpango1.0-dev libfontconfig1-dev libgtkmm-3.0-dev
+  libpango1.0-dev libfontconfig1-dev libgtkmm-3.0-dev libcurl4-openssl-dev
 git clone https://github.com/croketworld/CrkwShout.git
 cd CrkwShout
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -75,7 +76,7 @@ El plugin queda en `build/VST3/Release/CrkwShout.vst3`. Para instalarlo, copia e
 ### Uso
 
 1. Añade CrkwShout como efecto en la pista principal.
-2. Escribe el servidor, el puerto, el usuario, la contraseña y el punto de montaje.
+2. Escribe el servidor, el puerto, el usuario, la contraseña y el punto de montaje. Por la web bastan la dirección y la contraseña.
 3. Elige el formato, la frecuencia y la calidad.
 4. Pulsa **Conectar**. Cuando aparezca **En directo**, estás emitiendo.
 
@@ -85,11 +86,12 @@ El [manual de usuario](docs/manual/es.md) explica cada campo y cada aviso.
 
 ### Límites
 
-- La conexión con el servidor no va cifrada: la contraseña viaja sin proteger. Úsala en una red de confianza y no la repitas en otros sitios.
+- Solo va cifrada la conexión por la web, con una dirección `https://`. En las demás la contraseña viaja sin proteger: úsala en una red de confianza y no la repitas en otros sitios.
 - Lo que suena mientras no hay conexión no se emite después.
 - La emisión pide aparecer en los directorios públicos del servidor.
 - Hay que escribir la contraseña cada vez que abres el proyecto.
-- En Linux todavía no se ha probado dentro de un programa de audio.
+- Por la web solo va MP3, como mucho a 192 kbit/s y 44100 Hz. En Linux hace falta la biblioteca libcurl del sistema.
+- En Linux se ha probado en Ardour 8.4, con X11. Al cerrar su ventana se pierde el texto copiado en ella.
 
 <a id="es-pruebas"></a>
 
@@ -119,7 +121,7 @@ Se distribuye con licencia [MIT](LICENSE): es gratuito y puedes usarlo, cambiarl
 
 ## English
 
-CrkwShout is a VST® 3 plug-in that streams the sound of your audio software over the internet. It sends it straight to an Icecast or SHOUTcast server, with no other program to capture the computer's output.
+CrkwShout is a VST® 3 plug-in that streams the sound of your audio software over the internet. It sends it straight to an Icecast or SHOUTcast server, or to a web radio that accepts it, with no other program to capture the computer's output.
 
 ![CrkwShout's window during a broadcast](docs/images/directo-en.png)
 
@@ -137,6 +139,7 @@ CrkwShout is a VST® 3 plug-in that streams the sound of your audio software ove
 
 - **MP3 or OGG Vorbis**, at the bitrate and sample rate you choose.
 - **Icecast**, Icecast 1.x, **SHOUTcast** and RoarAudio.
+- **Through the web**, to a web radio that accepts it: with no ports to open and an encrypted connection.
 - **Stream details:** name, website, genre, artist, title and description.
 - **Live title:** change what is playing without stopping the broadcast.
 - **Automatic reconnection**, if you turn it on: after a cut it connects again by itself.
@@ -172,7 +175,7 @@ On Ubuntu 24.04:
 sudo apt install build-essential git cmake pkg-config libwayland-dev wayland-protocols \
   libx11-dev libfreetype-dev libxcb1-dev libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev \
   libxcb-xkb-dev libxkbcommon-dev libxkbcommon-x11-dev libglib2.0-dev libcairo2-dev \
-  libpango1.0-dev libfontconfig1-dev libgtkmm-3.0-dev
+  libpango1.0-dev libfontconfig1-dev libgtkmm-3.0-dev libcurl4-openssl-dev
 git clone https://github.com/croketworld/CrkwShout.git
 cd CrkwShout
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -186,7 +189,7 @@ The plug-in is written to `build/VST3/Release/CrkwShout.vst3`. To install it, co
 ### Use
 
 1. Add CrkwShout as an effect on the master track.
-2. Enter the server, port, user name, password and mount point.
+2. Enter the server, port, user name, password and mount point. Through the web, the address and the password are enough.
 3. Choose the format, sample rate and bitrate.
 4. Click **Connect**. When you see **Live**, you are on air.
 
@@ -196,11 +199,12 @@ The [user manual](docs/manual/en.md) explains every field and every message.
 
 ### Limits
 
-- The connection to the server is not encrypted: the password travels unprotected. Use it on a network you trust and do not reuse that password elsewhere.
+- Only the connection through the web is encrypted, with an `https://` address. In the others the password travels unprotected: use it on a network you trust and do not reuse that password elsewhere.
 - Whatever plays while there is no connection is not broadcast later.
 - The broadcast asks to be listed in the server's public directories.
 - You have to enter the password each time you open the project.
-- On Linux it has not yet been tested in audio software.
+- Through the web it only sends MP3, at 192 kbit/s and 44100 Hz at most. On Linux it needs the libcurl library of the system.
+- On Linux it has been tested in Ardour 8.4, with X11. Text copied from its window is lost when the window closes.
 
 <a id="en-tests"></a>
 

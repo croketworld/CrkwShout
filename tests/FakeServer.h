@@ -10,7 +10,7 @@
 namespace crkwshout::test {
 
 /// How the simulated server behaves.
-enum class ServerKind { Icecast, Icecast1, Shoutcast, Silent, DropsAfterLogin, SilentAboutTitles, CutsItsAnswers };
+enum class ServerKind { Icecast, Icecast1, Shoutcast, Silent, DropsAfterLogin, SilentAboutTitles, CutsItsAnswers, Web };
 
 /// Streaming server on this computer that keeps what it receives.
 /// Its password is always "secreta".
@@ -41,6 +41,7 @@ private:
 
     void serve();
     void attend(Socket client);
+    void answerWeb(Socket client, const std::string& request, std::string body);
     void receiveAudio(Socket client, const std::string& request, const std::string& answer, std::string rest);
     std::string readRequest(Socket client, std::string& rest);
     [[nodiscard]] bool accepts(const std::string& request) const;

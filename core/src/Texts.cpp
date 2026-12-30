@@ -50,7 +50,7 @@ constexpr std::array<Pair, static_cast<std::size_t>(TextId::Count)> texts{{
     {"Se ha cortado la emisión. Volviendo a conectar…", "The broadcast was cut. Reconnecting…"},
 }};
 
-constexpr std::array<Pair, 14> errors{{
+constexpr std::array<Pair, 16> errors{{
     {"", ""},
     {"Escribe el servidor.", "Enter the server."},
     {"El puerto debe ser un número entre 1 y 65535.", "The port must be a number between 1 and 65535."},
@@ -66,8 +66,10 @@ constexpr std::array<Pair, 14> errors{{
     {"El servidor no responde.", "The server does not answer."},
     {"Se ha perdido la conexión.", "The connection was lost."},
     {"La red va demasiado lenta para esta calidad.", "The network is too slow for this bitrate."},
+    {"Esa dirección no vale. Tiene que ser como https://radio.example/radio.", "That address does not work. It has to be like https://radio.example/radio."},
+    {"Por la web se emite como mucho a 192 kbit/s y 44100 Hz.", "Through the web you can broadcast at 192 kbit/s and 44100 Hz at most."},
 }};
-static_assert(errors.size() == static_cast<std::size_t>(StreamError::NetworkTooSlow) + 1);
+static_assert(errors.size() == static_cast<std::size_t>(StreamError::QualityTooHigh) + 1);
 
 const char* choose(const Pair& pair, Language language)
 {

@@ -10,6 +10,10 @@
 | [libvorbis](https://github.com/xiph/vorbis) | 1.3.7 | BSD | OGG Vorbis |
 | [doctest](https://github.com/doctest/doctest) | 2.5.3 | MIT | Tests only |
 
-They are downloaded unchanged when building. The notices and licence texts are in the source of each one.
+For the web, CrkwShout uses what the system already has: WinHTTP on Windows and [libcurl](https://curl.se/) on Linux. It does not include them.
 
-Se descargan sin cambios al compilar. Los avisos y los textos de licencia están en el código de cada una.
+The ones in the table are downloaded unchanged when building. The notices and licence texts are in the source of each one.
+
+Para la web usa lo que ya trae el sistema: WinHTTP en Windows y [libcurl](https://curl.se/) en Linux. No los incluye.
+
+Las de la tabla se descargan sin cambios al compilar. Los avisos y los textos de licencia están en el código de cada una.

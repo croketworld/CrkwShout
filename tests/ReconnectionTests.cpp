@@ -95,7 +95,7 @@ struct Broadcast {
     Streamer streamer;
 
     explicit Broadcast(std::vector<StreamError> answers = {}, std::chrono::milliseconds wait = 5ms)
-        : streamer([this] { return std::make_unique<FakeConnection>(network); }, timesWith(wait))
+        : streamer([this](const Settings&) { return std::make_unique<FakeConnection>(network); }, timesWith(wait))
     {
         network.answers = std::move(answers);
     }

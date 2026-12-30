@@ -26,6 +26,9 @@ TEST_CASE("The settings come back as they were saved, without the password")
     const auto read = decodeSettings(text);
     REQUIRE(read);
     CHECK(*read == settings);
+
+    settings.protocol = Protocol::Web;
+    CHECK(decodeSettings(encodeSettings(settings)) == settings);
 }
 
 TEST_CASE("A text that is not ours is not read")

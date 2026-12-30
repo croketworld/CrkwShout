@@ -29,7 +29,7 @@ jobs:
             build-essential git cmake pkg-config libwayland-dev wayland-protocols libx11-dev libfreetype-dev \
             libxcb1-dev libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev libxcb-xkb-dev libxkbcommon-dev \
             libxkbcommon-x11-dev libglib2.0-dev libcairo2-dev libpango1.0-dev libfontconfig1-dev \
-            libgtkmm-3.0-dev
+            libgtkmm-3.0-dev libcurl4-openssl-dev
 
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -48,4 +48,23 @@ jobs:
         shell: bash
         env:
           CRKWSHOUT_DISPOSABLE_WINDOWS: 1
-        run: '"$(find build -name crkwshout_window_tests.exe | head -1)"'
+          CRKWSHOUT_PICTURES: ${{ runner.temp }}\pictures
+        run: |
+          mkdir -p "$CRKWSHOUT_PICTURES"
+          "$(find build -name crkwshout_window_tests.exe | head -1)"
+
+      - name: Keep the pictures of the manual
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v7
+        with:
+          name: pictures
+          path: ${{ runner.temp }}\pictures
+          retention-days: 7
+
+      - name: Keep the plug-in
+        uses: actions/upload-artifact@v7
+        with:
+          name: CrkwShout-${{ runner.os }}
+          path: build/VST3/Release
+          if-no-files-found: error
+          retention-days: 14

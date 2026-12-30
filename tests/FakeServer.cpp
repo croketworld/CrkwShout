@@ -1,5 +1,6 @@
 #include "FakeServer.h"
 
+#include <algorithm>
 #include <chrono>
 #include <stdexcept>
 
@@ -148,6 +149,11 @@ void FakeServer::attend(Socket client)
 {
     std::string rest;
     const auto request = readRequest(client, rest);
+    if (kind_ == ServerKind::Web) {
+        answerWeb(client, request, rest);
+        closeSocket(client);
+        return;
+    }
     // Like Icecast, it first asks who is changing the title.
     const bool title = accepts(request) && (contains(request, "mode=updinfo") || contains(rest, "mode=updinfo"));
     if (title) {
@@ -169,6 +175,29 @@ void FakeServer::attend(Socket client)
         reply(client, "HTTP/1.0 401 Authentication Required\r\nWWW-Authenticate: Basic realm=\"Icecast2\"\r\nContent-Length: 0\r\n\r\n");
     }
     closeSocket(client);
+}
+
+/// Keeps one request with its body and answers with what the body said. A request for "/other" is sent elsewhere.
+void FakeServer::answerWeb(Socket client, const std::string& request, std::string body)
+{
+    const std::string label = "Content-Length: ";
+    const auto place = request.find(label);
+    const auto size = place == std::string::npos ? 0 : std::stoul(request.substr(place + label.size()));
+    while (body.size() < size && !closing_.load()) {
+        if (!readable(client)) continue;
+        char data[8192];
+        const auto received = recv(native(client), data, sizeof data, 0);
+        if (received <= 0) return;
+        body.append(data, static_cast<std::size_t>(received));
+    }
+    {
+        const std::scoped_lock lock(mutex_);
+        login_ = request;
+        audio_.assign(body.begin(), body.end());
+    }
+    const auto length = std::to_string(std::min<std::size_t>(body.size(), 10000));
+    const std::string first = contains(request, " /other") ? "HTTP/1.1 302 Found\r\nLocation: /\r\n" : "HTTP/1.1 200 OK\r\n";
+    reply(client, first + "Connection: close\r\nContent-Length: " + length + "\r\n\r\n" + body.substr(0, 10000));
 }
 
 void FakeServer::receiveAudio(Socket client, const std::string& request, const std::string& answer, std::string rest)

@@ -17,7 +17,9 @@ enum class StreamError {
     LoginRejected,
     ConnectionTimeout,
     ConnectionLost,
-    NetworkTooSlow
+    NetworkTooSlow,
+    AddressInvalid,
+    QualityTooHigh
 };
 
 } // namespace crkwshout
