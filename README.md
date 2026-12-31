@@ -1,4 +1,4 @@
-<h1 align="center">ShoutVST</h1>
+<h1 align="center">CrkwShout</h1>
 
 <p align="center"><b><a href="#es">Español</a> · <a href="#en">English</a></b></p>
 
@@ -8,108 +8,112 @@
 
 ## Español
 
-ShoutVST es un plugin VST 2 que emite por internet el sonido de tu programa de audio. Lo envía directamente a un servidor Icecast o SHOUTcast, sin tener que grabar la salida del equipo con otro programa. Sirve para radio en línea y actuaciones en directo.
+CrkwShout es un plugin VST® 3 que emite por internet el sonido de tu programa de audio. Lo envía directamente a un servidor Icecast o SHOUTcast, o a una radio web que lo admita, sin grabar la salida del equipo con otro programa.
+
+![Ventana de CrkwShout durante una emisión](docs/images/directo-es.png)
 
 > [!NOTE]
-> Este repositorio es un fork de [Iunusov/ShoutVST](https://github.com/Iunusov/ShoutVST), que a su vez parte de la idea de [Gargaj](https://github.com/Gargaj/ShoutVST). El código es el del original: aquí solo cambia esta guía. No se ha probado con sonido en equipos actuales.
+> CrkwShout es una aplicación nueva, hecha desde cero para VST 3. Se inspira en [ShoutVST](https://github.com/Iunusov/ShoutVST), un plugin antiguo: hace lo que hacía aquel y añade más, con tecnología actual y más segura.
 
-[Funciones](#es-funciones) · [Requisitos](#es-requisitos) · [Compilar](#es-compilar) · [Uso](#es-uso) · [Estado](#es-estado) · [Licencia](#es-licencia)
+> [!WARNING]
+> En desarrollo. Todavía no se ha probado en un programa de audio ni con un servidor de verdad.
+
+[Funciones](#es-funciones) · [Compilar](#es-compilar) · [Uso](#es-uso) · [Límites](#es-limites) · [Pruebas](#es-pruebas) · [Licencia](#es-licencia)
 
 <a id="es-funciones"></a>
 
 ### Funciones
 
-- Emite en **MP3** u **OGG**, con la tasa de bits y la frecuencia de muestreo que elijas.
-- Se conecta a **Icecast**, Icecast 1.x, **SHOUTcast** y RoarAudio.
-- Envía los datos de la emisión: nombre, dirección, género, artista, título y descripción.
-- Se configura desde su propia ventana, dentro del programa de audio.
-
-No hay capturas porque la ventana solo se abre dentro de un programa de audio y todavía no se ha probado en uno.
-
-<a id="es-requisitos"></a>
-
-### Requisitos
-
-- Windows. El original incluye pasos para Linux, pero avisa de que solo admite Windows.
-- Un programa de audio compatible con VST 2 de 64 bits.
-- Un servidor [Icecast](https://icecast.org/) o [SHOUTcast](https://www.shoutcast.com/).
-- Para compilar: [Git](https://git-scm.com/), [CMake](https://cmake.org/download/) y [Visual Studio](https://visualstudio.microsoft.com/) con las herramientas de C++.
-
-Este fork no publica descargas. El autor original tiene [versiones de 2016 y 2017](https://github.com/Iunusov/ShoutVST/releases).
+- **MP3 u OGG Vorbis**, con la calidad y la frecuencia que elijas.
+- **Icecast**, Icecast 1.x, **SHOUTcast** y RoarAudio.
+- **Por la web**, a una radio web que lo admita: sin abrir puertos y con la conexión cifrada.
+- **Datos de la emisión:** nombre, web, género, artista, título y descripción.
+- **Título en directo:** cambia lo que suena sin cortar la emisión.
+- **Reconexión automática**, si la activas: tras un corte vuelve a conectar sola.
+- **No frena tu proyecto:** el sonido no espera a la red ni al codificador.
+- **Explica los fallos:** si no conecta o se corta, dice por qué.
+- **Los ajustes se guardan con el proyecto**, menos la contraseña.
+- **Español e inglés**, según el idioma del equipo.
 
 <a id="es-compilar"></a>
 
-### Compilar en Windows
+### Compilar
 
-El código no compila tal cual con las herramientas actuales. Con estos pasos se generó `ShoutVST.dll` de 64 bits con Visual Studio 2026 y CMake 4.5.
+Todavía no hay descargas. CMake baja las dependencias en una versión fija.
 
-1. Descarga el código y sus dependencias:
+#### Windows
 
-   ```powershell
-   git clone https://github.com/croketworld/ShoutVST.git
-   cd ShoutVST\deps
-   .\sync.bat
-   cd ..
-   ```
+Necesitas [Git](https://git-scm.com/), [CMake](https://cmake.org/download/) 3.25 o posterior y [Visual Studio](https://visualstudio.microsoft.com/) con las herramientas de C++.
 
-2. Abre `deps/FLTK/FL/math.h` y busca esta línea:
+```powershell
+git clone https://github.com/croketworld/CrkwShout.git
+cd CrkwShout
+cmake -S . -B build -A x64
+cmake --build build --config Release --target crkwshout
+```
 
-   ```cpp
-   #  if (defined(WIN32) || defined(CRAY)) && !defined(__MINGW32__) && !defined(__MWERKS__)
-   ```
+El plugin queda en `build\VST3\Release\CrkwShout.vst3`. Para instalarlo, copia esa carpeta entera en `C:\Program Files\Common Files\VST3` y vuelve a buscar plugins en tu programa de audio.
 
-   Cámbiala por esta, porque Visual Studio ya incluye esas funciones:
+#### Linux
 
-   ```cpp
-   #  if (defined(WIN32) || defined(CRAY)) && (!defined(_MSC_VER) || _MSC_VER < 1800) && !defined(__MINGW32__) && !defined(__MWERKS__)
-   ```
+En Ubuntu 24.04:
 
-3. Compila. Las comillas son necesarias en PowerShell:
+```bash
+sudo apt install build-essential git cmake pkg-config libwayland-dev wayland-protocols \
+  libx11-dev libfreetype-dev libxcb1-dev libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev \
+  libxcb-xkb-dev libxkbcommon-dev libxkbcommon-x11-dev libglib2.0-dev libcairo2-dev \
+  libpango1.0-dev libfontconfig1-dev libgtkmm-3.0-dev libcurl4-openssl-dev
+git clone https://github.com/croketworld/CrkwShout.git
+cd CrkwShout
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target crkwshout
+```
 
-   ```powershell
-   cmake -S . -B build64 -A x64 '-DCMAKE_POLICY_VERSION_MINIMUM=3.5'
-   cmake --build build64 --config Release --target ShoutVST
-   ```
-
-El plugin queda en `ShoutVST_DLL/Release`. Los guiones `.bat` del original están pensados para versiones antiguas de Visual Studio.
+El plugin queda en `build/VST3/Release/CrkwShout.vst3`. Para instalarlo, copia esa carpeta entera en `~/.vst3`.
 
 <a id="es-uso"></a>
 
 ### Uso
 
-1. Copia `ShoutVST.dll` en la carpeta de plugins VST de tu programa de audio y vuelve a buscar plugins.
-2. Añádelo a la pista o a la salida que quieras emitir y abre su ventana.
-3. Rellena los datos de conexión de tu servidor:
+1. Añade CrkwShout como efecto en la pista principal.
+2. Escribe el servidor, el puerto, el usuario, la contraseña y el punto de montaje. Por la web bastan la dirección y la contraseña.
+3. Elige el formato, la frecuencia y la calidad.
+4. Pulsa **Conectar**. Cuando aparezca **En directo**, estás emitiendo.
 
-   | Campo | Qué poner |
-   | --- | --- |
-   | Hostname y Port | Dirección y puerto del servidor. El puerto debe ser un número |
-   | UserName y Password | Los de tu servidor. No uses la contraseña de ejemplo `hackme` |
-   | Mountpoint | Punto de montaje de Icecast |
-   | Bitrate y Samplerate | Calidad de la emisión |
+El [manual de usuario](docs/manual/es.md) explica cada campo y cada aviso.
 
-4. Elige `mp3` u `ogg` y conecta.
+<a id="es-limites"></a>
 
-<a id="es-estado"></a>
+### Límites
 
-### Estado y límites
+- Solo va cifrada la conexión por la web, con una dirección `https://`. En las demás la contraseña viaja sin proteger: úsala en una red de confianza y no la repitas en otros sitios.
+- Lo que suena mientras no hay conexión no se emite después.
+- La emisión pide aparecer en los directorios públicos del servidor.
+- Hay que escribir la contraseña cada vez que abres el proyecto.
+- Por la web solo va MP3, como mucho a 192 kbit/s y 44100 Hz. En Linux hace falta la biblioteca libcurl del sistema.
+- En Linux se ha probado en Ardour 8.4, con X11. Al cerrar su ventana se pierde el texto copiado en ella.
 
-- **Compila** con los cambios anteriores. No tiene pruebas automáticas.
-- **Sin probar:** cargarlo en un programa de audio, su ventana y la emisión.
-- El autor original lo probó con Cubase 5.1.1, Reaper 5.22, FL Studio 11.1.0 y LMMS 1.1.3.
-- Escribir en el puerto algo que no sea un número puede cerrar el programa de audio.
-- Sus dependencias son de hace años y pueden tener fallos de seguridad conocidos. Conéctalo solo a servidores de confianza.
-- `sync.bat` descarga el SDK de VST 2 de un repositorio de terceros. Steinberg ya no da licencias nuevas de VST 2: infórmate antes de distribuir un binario.
+<a id="es-pruebas"></a>
+
+### Pruebas
+
+```powershell
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+```
+
+Usan un servidor simulado en el propio equipo y no reproducen sonido. También pasan el validador oficial de VST 3. Las pruebas de la ventana solo se ejecutan con `CRKWSHOUT_DISPOSABLE_WINDOWS=1`, porque abren ventanas y mueven el foco.
 
 <a id="es-licencia"></a>
 
 ### Créditos y licencia
 
-- Autor del plugin: [Iunusov](https://github.com/Iunusov/ShoutVST).
-- Idea original: [Gargaj](https://github.com/Gargaj/ShoutVST).
-- Este fork: [CroketWorld](https://croket.tech).
+- CrkwShout: [CroketWorld](https://croket.tech).
+- Inspiración: ShoutVST, de [Iunusov](https://github.com/Iunusov/ShoutVST) y [Gargaj](https://github.com/Gargaj/ShoutVST).
 
-Se distribuye con licencia GPL-3.0: consulta [LICENSE](LICENSE). VST es una marca de Steinberg Media Technologies GmbH.
+Se distribuye con licencia [MIT](LICENSE): es gratuito y puedes usarlo, cambiarlo e incluirlo en tus programas. Las bibliotecas que usa están en [THIRD-PARTY.md](THIRD-PARTY.md). VST es una marca registrada de Steinberg Media Technologies GmbH.
+
+[Informar de un problema](https://github.com/croketworld/CrkwShout/issues/new)
 
 ---
 
@@ -117,105 +121,109 @@ Se distribuye con licencia GPL-3.0: consulta [LICENSE](LICENSE). VST es una marc
 
 ## English
 
-ShoutVST is a VST 2 plug-in that streams the sound of your audio software over the internet. It sends it straight to an Icecast or SHOUTcast server, so you do not need another program to capture the computer's output. It is useful for online radio and live performances.
+CrkwShout is a VST® 3 plug-in that streams the sound of your audio software over the internet. It sends it straight to an Icecast or SHOUTcast server, or to a web radio that accepts it, with no other program to capture the computer's output.
+
+![CrkwShout's window during a broadcast](docs/images/directo-en.png)
 
 > [!NOTE]
-> This repository is a fork of [Iunusov/ShoutVST](https://github.com/Iunusov/ShoutVST), which is itself based on an idea by [Gargaj](https://github.com/Gargaj/ShoutVST). The code is the original's: only this guide is different. It has not been tested with sound on current computers.
+> CrkwShout is a new application, written from scratch for VST 3. It takes inspiration from [ShoutVST](https://github.com/Iunusov/ShoutVST), an old plug-in: it does what that one did and adds more, with current and safer technology.
 
-[Features](#en-features) · [Requirements](#en-requirements) · [Building](#en-building) · [Usage](#en-usage) · [Status](#en-status) · [Licence](#en-licence)
+> [!WARNING]
+> In development. It has not yet been tested in audio software or with a real server.
+
+[Features](#en-features) · [Building](#en-building) · [Use](#en-use) · [Limits](#en-limits) · [Tests](#en-tests) · [Licence](#en-licence)
 
 <a id="en-features"></a>
 
 ### Features
 
-- Streams in **MP3** or **OGG**, with the bitrate and sample rate you choose.
-- Connects to **Icecast**, Icecast 1.x, **SHOUTcast** and RoarAudio.
-- Sends the stream's details: name, address, genre, artist, title and description.
-- Is set up from its own window, inside your audio software.
-
-There are no screenshots because the window only opens inside audio software, and it has not been tested in one yet.
-
-<a id="en-requirements"></a>
-
-### Requirements
-
-- Windows. The original includes steps for Linux, but warns that only Windows is supported.
-- Audio software that supports 64-bit VST 2 plug-ins.
-- An [Icecast](https://icecast.org/) or [SHOUTcast](https://www.shoutcast.com/) server.
-- To build it: [Git](https://git-scm.com/), [CMake](https://cmake.org/download/) and [Visual Studio](https://visualstudio.microsoft.com/) with the C++ tools.
-
-This fork does not publish any downloads. The original author has [releases from 2016 and 2017](https://github.com/Iunusov/ShoutVST/releases).
+- **MP3 or OGG Vorbis**, at the bitrate and sample rate you choose.
+- **Icecast**, Icecast 1.x, **SHOUTcast** and RoarAudio.
+- **Through the web**, to a web radio that accepts it: with no ports to open and an encrypted connection.
+- **Stream details:** name, website, genre, artist, title and description.
+- **Live title:** change what is playing without stopping the broadcast.
+- **Automatic reconnection**, if you turn it on: after a cut it connects again by itself.
+- **Does not hold up your project:** the audio never waits for the network or the encoder.
+- **Explains what went wrong** if it cannot connect or the connection is lost.
+- **Settings are saved with the project**, except the password.
+- **Spanish and English**, depending on the computer's language.
 
 <a id="en-building"></a>
 
-### Building on Windows
+### Building
 
-The code does not build as it is with current tools. These steps produced a 64-bit `ShoutVST.dll` with Visual Studio 2026 and CMake 4.5.
+There are no downloads yet. CMake fetches the dependencies at a fixed version.
 
-1. Download the code and its dependencies:
+#### Windows
 
-   ```powershell
-   git clone https://github.com/croketworld/ShoutVST.git
-   cd ShoutVST\deps
-   .\sync.bat
-   cd ..
-   ```
+You need [Git](https://git-scm.com/), [CMake](https://cmake.org/download/) 3.25 or later and [Visual Studio](https://visualstudio.microsoft.com/) with the C++ tools.
 
-2. Open `deps/FLTK/FL/math.h` and find this line:
+```powershell
+git clone https://github.com/croketworld/CrkwShout.git
+cd CrkwShout
+cmake -S . -B build -A x64
+cmake --build build --config Release --target crkwshout
+```
 
-   ```cpp
-   #  if (defined(WIN32) || defined(CRAY)) && !defined(__MINGW32__) && !defined(__MWERKS__)
-   ```
+The plug-in is written to `build\VST3\Release\CrkwShout.vst3`. To install it, copy that whole folder to `C:\Program Files\Common Files\VST3` and scan for plug-ins again in your audio software.
 
-   Replace it with this one, because Visual Studio already includes those functions:
+#### Linux
 
-   ```cpp
-   #  if (defined(WIN32) || defined(CRAY)) && (!defined(_MSC_VER) || _MSC_VER < 1800) && !defined(__MINGW32__) && !defined(__MWERKS__)
-   ```
+On Ubuntu 24.04:
 
-3. Build it. The quotes are needed in PowerShell:
+```bash
+sudo apt install build-essential git cmake pkg-config libwayland-dev wayland-protocols \
+  libx11-dev libfreetype-dev libxcb1-dev libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev \
+  libxcb-xkb-dev libxkbcommon-dev libxkbcommon-x11-dev libglib2.0-dev libcairo2-dev \
+  libpango1.0-dev libfontconfig1-dev libgtkmm-3.0-dev libcurl4-openssl-dev
+git clone https://github.com/croketworld/CrkwShout.git
+cd CrkwShout
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target crkwshout
+```
 
-   ```powershell
-   cmake -S . -B build64 -A x64 '-DCMAKE_POLICY_VERSION_MINIMUM=3.5'
-   cmake --build build64 --config Release --target ShoutVST
-   ```
+The plug-in is written to `build/VST3/Release/CrkwShout.vst3`. To install it, copy that whole folder to `~/.vst3`.
 
-The plug-in is written to `ShoutVST_DLL/Release`. The original `.bat` scripts are meant for old versions of Visual Studio.
+<a id="en-use"></a>
 
-<a id="en-usage"></a>
+### Use
 
-### Usage
+1. Add CrkwShout as an effect on the master track.
+2. Enter the server, port, user name, password and mount point. Through the web, the address and the password are enough.
+3. Choose the format, sample rate and bitrate.
+4. Click **Connect**. When you see **Live**, you are on air.
 
-1. Copy `ShoutVST.dll` to your audio software's VST plug-in folder and scan for plug-ins again.
-2. Add it to the track or output you want to stream and open its window.
-3. Fill in your server's connection details:
+The [user manual](docs/manual/en.md) explains every field and every message.
 
-   | Field | What to enter |
-   | --- | --- |
-   | Hostname and Port | The server's address and port. The port must be a number |
-   | UserName and Password | The ones for your server. Do not use the sample password `hackme` |
-   | Mountpoint | Icecast mount point |
-   | Bitrate and Samplerate | Stream quality |
+<a id="en-limits"></a>
 
-4. Choose `mp3` or `ogg` and connect.
+### Limits
 
-<a id="en-status"></a>
+- Only the connection through the web is encrypted, with an `https://` address. In the others the password travels unprotected: use it on a network you trust and do not reuse that password elsewhere.
+- Whatever plays while there is no connection is not broadcast later.
+- The broadcast asks to be listed in the server's public directories.
+- You have to enter the password each time you open the project.
+- Through the web it only sends MP3, at 192 kbit/s and 44100 Hz at most. On Linux it needs the libcurl library of the system.
+- On Linux it has been tested in Ardour 8.4, with X11. Text copied from its window is lost when the window closes.
 
-### Status and limitations
+<a id="en-tests"></a>
 
-- **It builds** with the changes above. It has no automated tests.
-- **Not tested:** loading it in audio software, its window and streaming.
-- The original author tested it with Cubase 5.1.1, Reaper 5.22, FL Studio 11.1.0 and LMMS 1.1.3.
-- Entering anything other than a number as the port may crash your audio software.
-- Its dependencies are years old and may have known security flaws. Only connect it to servers you trust.
-- `sync.bat` downloads the VST 2 SDK from a third-party repository. Steinberg no longer grants new VST 2 licences: look into this before distributing a binary.
+### Tests
+
+```powershell
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+```
+
+They use a simulated server on the same computer and play no sound. They also run the official VST 3 validator. The window tests only run with `CRKWSHOUT_DISPOSABLE_WINDOWS=1`, because they open windows and take the focus.
 
 <a id="en-licence"></a>
 
 ### Credits and licence
 
-- Plug-in author: [Iunusov](https://github.com/Iunusov/ShoutVST).
-- Original idea: [Gargaj](https://github.com/Gargaj/ShoutVST).
-- This fork: [CroketWorld](https://croket.tech).
+- CrkwShout: [CroketWorld](https://croket.tech).
+- Inspiration: ShoutVST, by [Iunusov](https://github.com/Iunusov/ShoutVST) and [Gargaj](https://github.com/Gargaj/ShoutVST).
 
-It is distributed under the GPL-3.0 licence: see [LICENSE](LICENSE). VST is a trademark of Steinberg Media Technologies GmbH.
+Distributed under the [MIT](LICENSE) licence: it is free, and you can use it, change it and include it in your own programs. The libraries it uses are listed in [THIRD-PARTY.md](THIRD-PARTY.md). VST is a registered trademark of Steinberg Media Technologies GmbH.
+
+[Report a problem](https://github.com/croketworld/CrkwShout/issues/new)
