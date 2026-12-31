@@ -64,9 +64,20 @@ crkwshout_patch_shout(common/net/sock.c
   "    return send(sock, buff, len, 0);"
   "#ifdef MSG_NOSIGNAL\n    return send(sock, buff, len, MSG_NOSIGNAL);\n#else\n    return send(sock, buff, len, 0);\n#endif")
 
+# The answer of a server was read as text without its end, so libshout went on
+# reading whatever memory came next.
+crkwshout_patch_shout(queue.c
+  "    if (!(*buf = malloc(len)))\n        return SHOUTERR_MALLOC;"
+  "    *buf = NULL;\n    if (!len)\n        return 0;\n    if (!(*buf = malloc(len + 1)))\n        return SHOUTERR_MALLOC;\n    (*buf)[len] = 0;")
+
+# What was still to be sent when a broadcast was cut stayed in memory.
+crkwshout_patch_shout(connection.c
+  "    shout_connection_disconnect(con);\n\n    free(con);"
+  "    shout_connection_disconnect(con);\n    shout_queue_free(&con->rqueue);\n    shout_queue_free(&con->wqueue);\n\n    free(con);")
+
 # CrkwShout never sends WebM, and that file does not build with Visual Studio.
-set(shout_sources ${shout_build_dir}/src/common/net/sock.c ${CMAKE_CURRENT_SOURCE_DIR}/cmake/shout/no_webm.c ${shout_build_dir}/src/shout.c ${shout_build_dir}/src/proto_http.c)
-foreach(name IN ITEMS util queue connection legacy icy proto_xaudiocast proto_icy proto_roaraudio
+set(shout_sources ${shout_build_dir}/src/common/net/sock.c ${CMAKE_CURRENT_SOURCE_DIR}/cmake/shout/no_webm.c ${shout_build_dir}/src/shout.c ${shout_build_dir}/src/proto_http.c ${shout_build_dir}/src/queue.c ${shout_build_dir}/src/connection.c)
+foreach(name IN ITEMS util legacy icy proto_xaudiocast proto_icy proto_roaraudio
     format_ogg format_mp3 format_text codec_vorbis codec_opus
     common/net/resolver common/timing/timing common/httpp/httpp common/avl/avl)
   list(APPEND shout_sources ${shout_SOURCE_DIR}/src/${name}.c)
