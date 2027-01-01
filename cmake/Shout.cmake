@@ -95,4 +95,8 @@ target_link_libraries(crkwshout_shout PRIVATE crkwshout_vorbis)
 if(WIN32)
   target_link_libraries(crkwshout_shout PRIVATE ws2_32)
 endif()
+if(NOT MSVC)
+  # Some of its files use free(), snprintf() and the like without their headers, which GCC 14 and later reject.
+  target_compile_options(crkwshout_shout PRIVATE "SHELL:-include stdio.h" "SHELL:-include stdlib.h" "SHELL:-include string.h")
+endif()
 crkwshout_third_party(crkwshout_shout)

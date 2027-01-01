@@ -55,6 +55,8 @@ function(crkwshout_own_code target)
     target_compile_options(${target} PRIVATE /W4 /WX /utf-8 /permissive-)
   else()
     target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    # GCC 15 gives a false alarm with std::optional, for example in VorbisEncoder.cpp: it stays as a warning.
+    target_compile_options(${target} PRIVATE $<$<CXX_COMPILER_ID:GNU>:-Wno-error=maybe-uninitialized>)
   endif()
 endfunction()
 
