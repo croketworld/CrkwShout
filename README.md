@@ -16,7 +16,7 @@ CrkwShout es un plugin VST® 3 que emite por internet el sonido de tu programa d
 > CrkwShout es una aplicación nueva, hecha desde cero para VST 3. Se inspira en [ShoutVST](https://github.com/Iunusov/ShoutVST), un plugin antiguo: hace lo que hacía aquel y añade más, con tecnología actual y más segura.
 
 > [!WARNING]
-> En desarrollo. Todavía no se ha probado en un programa de audio ni con un servidor de verdad.
+> En desarrollo. Se ha probado en Linux con Ardour 8.4 y con un servidor Icecast 2.4.4. Falta probarlo en otros programas de audio y con servidores SHOUTcast y RoarAudio de verdad.
 
 [Funciones](#es-funciones) · [Compilar](#es-compilar) · [Uso](#es-uso) · [Límites](#es-limites) · [Pruebas](#es-pruebas) · [Licencia](#es-licencia)
 
@@ -89,6 +89,7 @@ El [manual de usuario](docs/manual/es.md) explica cada campo y cada aviso.
 - Solo va cifrada la conexión por la web, con una dirección `https://`. En las demás la contraseña viaja sin proteger: úsala en una red de confianza y no la repitas en otros sitios.
 - Lo que suena mientras no hay conexión no se emite después.
 - La emisión pide aparecer en los directorios públicos del servidor.
+- En MP3, Icecast 2.4 muestra mal los acentos del nombre y de la descripción, salvo que su configuración ponga `<charset>UTF-8</charset>` en ese punto de montaje. El título sale bien.
 - Hay que escribir la contraseña cada vez que abres el proyecto.
 - Por la web solo va MP3, como mucho a 192 kbit/s y 44100 Hz. En Linux hace falta la biblioteca libcurl del sistema.
 - En Linux se ha probado en Ardour 8.4, con X11. Al cerrar su ventana se pierde el texto copiado en ella.
@@ -129,7 +130,7 @@ CrkwShout is a VST® 3 plug-in that streams the sound of your audio software ove
 > CrkwShout is a new application, written from scratch for VST 3. It takes inspiration from [ShoutVST](https://github.com/Iunusov/ShoutVST), an old plug-in: it does what that one did and adds more, with current and safer technology.
 
 > [!WARNING]
-> In development. It has not yet been tested in audio software or with a real server.
+> In development. It has been tested on Linux with Ardour 8.4 and with an Icecast 2.4.4 server. It still has to be tested in other audio software and with real SHOUTcast and RoarAudio servers.
 
 [Features](#en-features) · [Building](#en-building) · [Use](#en-use) · [Limits](#en-limits) · [Tests](#en-tests) · [Licence](#en-licence)
 
@@ -202,6 +203,7 @@ The [user manual](docs/manual/en.md) explains every field and every message.
 - Only the connection through the web is encrypted, with an `https://` address. In the others the password travels unprotected: use it on a network you trust and do not reuse that password elsewhere.
 - Whatever plays while there is no connection is not broadcast later.
 - The broadcast asks to be listed in the server's public directories.
+- In MP3, Icecast 2.4 shows the accents of the name and the description wrongly, unless its configuration has `<charset>UTF-8</charset>` for that mount point. The title is right.
 - You have to enter the password each time you open the project.
 - Through the web it only sends MP3, at 192 kbit/s and 44100 Hz at most. On Linux it needs the libcurl library of the system.
 - On Linux it has been tested in Ardour 8.4, with X11. Text copied from its window is lost when the window closes.
